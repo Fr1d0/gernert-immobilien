@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gernert Immobilien – Immobilienmakler &amp; Hausverwaltung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blau:#004A93;--blau-dark:#003370;--blau-light:#1a65b0;
+  --gelb:#F5C400;--rot:#CC1020;--weiss:#ffffff;--schwarz:#1a1a1a;
+  --dunkel:#0d0d0d;--dunkel2:#141414;--grau:#F4F4F4;--grau2:#e8e8e8;
+  --text:#2a2a2a;--text-muted:#6b6b6b;
+  --radius:12px;--radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,0,.1);--shadow-lg:0 12px 48px rgba(0,0,0,.18);
+  --trans:.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;line-height:1.15}
+
+.container{max-width:1200px;margin-inline:auto;padding-inline:24px}
+.section{padding:80px 24px}
+.section--dark{background:var(--dunkel);color:#fff}
+.section--blue{background:var(--blau);color:#fff}
+.section--gray{background:var(--grau)}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blau);margin-bottom:12px}
+.label--white{color:rgba(255,255,255,.55)}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.4px;margin-bottom:16px}
+.section-sub{font-size:.95rem;color:var(--text-muted);max-width:560px;line-height:1.75}
+.center{text-align:center}.center .section-sub{margin-inline:auto}
+
+/* CI Bar */
+.ci-bar{height:5px;display:grid;grid-template-columns:repeat(4,1fr)}
+.ci-bar span:nth-child(1){background:var(--blau)}
+.ci-bar span:nth-child(2){background:var(--gelb)}
+.ci-bar span:nth-child(3){background:var(--rot)}
+.ci-bar span:nth-child(4){background:#ddd}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:var(--radius);font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;border:none;transition:var(--trans);white-space:nowrap;letter-spacing:.3px}
+.btn--blue{background:var(--blau);color:#fff}.btn--blue:hover{background:var(--blau-dark);transform:translateY(-1px)}
+.btn--white{background:#fff;color:var(--blau)}.btn--white:hover{background:var(--grau)}
+.btn--outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}.btn--outline:hover{background:rgba(255,255,255,.1)}
+.btn--outline-blue{background:transparent;color:var(--blau);border:2px solid var(--blau)}.btn--outline-blue:hover{background:var(--blau);color:#fff}
+.btn--sm{padding:9px 20px;font-size:.8rem}
+
+/* Navigation */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background var(--trans),box-shadow var(--trans);padding:0 24px}
+#nav.scrolled{background:var(--dunkel);box-shadow:0 2px 20px rgba(0,0,0,.4)}
+.nav-inner{max-width:1260px;margin-inline:auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-logo-text{font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:.5px}
+.nav-logo-text span{color:var(--gelb)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:7px 12px;border-radius:8px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.8);transition:var(--trans);letter-spacing:.3px}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-links .nav-cta{background:var(--blau);color:#fff;padding:8px 16px;border-radius:8px}.nav-links .nav-cta:hover{background:var(--blau-dark)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff}
+#nav-mobile{display:none;background:var(--dunkel);border-top:1px solid rgba(255,255,255,.1)}
+#nav-mobile.open{display:block}
+#nav-mobile a{display:block;padding:12px 24px;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.06);transition:background var(--trans)}
+#nav-mobile a:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* Page System */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Page Hero */
+.page-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.page-hero--sm{min-height:55vh}
+.page-hero__bg{position:absolute;inset:0;background:var(--dunkel)}
+.page-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.page-hero__overlay{position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.75) 0%,rgba(0,74,147,.25) 100%)}
+.page-hero__content{position:relative;z-index:1;padding:120px 24px 80px;max-width:1200px;margin-inline:auto;width:100%}
+.page-hero__eyebrow{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gelb);margin-bottom:16px}
+.page-hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:20px;max-width:780px}
+.page-hero p{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:540px;margin-bottom:36px;line-height:1.75;font-family:'Source Serif 4',serif;font-weight:300;font-style:italic}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* CI Dots */
+.ci-dots{display:flex;position:relative;width:56px;height:56px;margin-bottom:28px}
+.ci-dots span{position:absolute;width:28px;height:28px;border-radius:50%;opacity:.9}
+.ci-dots span:nth-child(1){background:var(--blau);top:0;left:0}
+.ci-dots span:nth-child(2){background:var(--gelb);top:0;left:16px}
+.ci-dots span:nth-child(3){background:var(--rot);top:16px;left:8px}
+.ci-dots span:nth-child(4){background:#fff;top:8px;left:8px;opacity:.3;width:20px;height:20px}
+
+/* Cards */
+.cards-grid{display:grid;gap:24px}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--trans),box-shadow var(--trans)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card__img-ph{width:100%;height:200px;background:linear-gradient(135deg,#c8d8e8,#d8e8f0);display:flex;align-items:center;justify-content:center;color:#8aaccc;font-size:2.5rem}
+.card__body{padding:24px}
+.card__tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--blau);color:#fff;padding:3px 10px;border-radius:4px;margin-bottom:12px}
+.card__tag--gelb{background:var(--gelb);color:var(--schwarz)}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.card p{font-size:.85rem;color:var(--text-muted);line-height:1.65}
+.card__top-border{border-top:3px solid var(--blau)}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.stat-item{padding:48px 24px;text-align:center;background:var(--dunkel)}
+.stat-num{font-family:'Montserrat',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--gelb);line-height:1;display:block;margin-bottom:8px}
+.stat-label{font-size:.85rem;color:rgba(255,255,255,.6);font-weight:500}
+
+/* Steps */
+.steps{display:grid;gap:0;position:relative}
+.steps-h{grid-template-columns:repeat(4,1fr)}
+.steps-h::before{content:'';position:absolute;top:36px;left:calc(100%/8);right:calc(100%/8);height:2px;background:linear-gradient(90deg,var(--blau),var(--blau-light));z-index:0}
+.step{text-align:center;padding:0 16px;position:relative;z-index:1}
+.step__num{width:72px;height:72px;border-radius:50%;background:var(--blau);color:#fff;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 4px 20px rgba(0,74,147,.3)}
+.step h3{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.83rem;color:var(--text-muted);line-height:1.65}
+
+/* Check list */
+.check-list{display:flex;flex-direction:column;gap:12px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem}
+.check-list li::before{content:'✓';width:22px;height:22px;background:var(--blau);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0;margin-top:1px}
+.check-list--white li{color:rgba(255,255,255,.85)}
+.check-list--white li::before{background:var(--gelb);color:var(--schwarz)}
+
+/* Icon Cards */
+.icon-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.icon-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-top:3px solid var(--blau);transition:transform var(--trans)}
+.icon-card:hover{transform:translateY(-4px)}
+.icon-card__icon{width:48px;height:48px;background:#e8f0fb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
+.icon-card h3{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.icon-card p{font-size:.83rem;color:var(--text-muted);line-height:1.65}
+
+/* Two-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two-col--reverse{direction:rtl}.two-col--reverse>*{direction:ltr}
+.col-img-ph{width:100%;height:400px;background:linear-gradient(135deg,#c8d8e8,#b8cce0);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;color:#8aaccc;font-size:2.5rem}
+
+/* ══════════════════════════════
+   PROPERTY CARDS  (new style)
+══════════════════════════════ */
+.filter-bar{background:#fff;border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:36px;border:1px solid var(--grau2)}
+.filter-group{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px}
+.filter-group label{font-size:.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px}
+.filter-group select,.filter-group input{padding:9px 12px;border:1.5px solid var(--grau2);border-radius:8px;font-family:'Montserrat',sans-serif;font-size:.85rem;color:var(--text);background:#fff;outline:none;transition:border-color var(--trans)}
+.filter-group select:focus,.filter-group input:focus{border-color:var(--blau)}
+.filter-btn{padding:10px 24px;background:var(--blau);color:#fff;border:none;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:background var(--trans);align-self:flex-end}
+.filter-btn:hover{background:var(--blau-dark)}
+
+.prop-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--trans),box-shadow var(--trans)}
+.prop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+
+/* House image container */
+.prop-card__img-wrap{position:relative;width:100%;height:220px;overflow:hidden;background:#c8d8e8}
+.prop-card__img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.prop-card:hover .prop-card__img-wrap img{transform:scale(1.04)}
+.prop-card__img-wrap .img-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#c8d8e8,#b8cce0);color:#8aaccc}
+
+.prop-card__badge{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+.badge{font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px}
+.badge--kaufen{background:var(--blau);color:#fff}
+.badge--mieten{background:var(--gelb);color:var(--schwarz)}
+.badge--typ{background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(4px)}
+
+.prop-card__body{padding:20px}
+.prop-card__price{font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:800;color:var(--blau);margin-bottom:6px}
+.prop-card h3{font-size:.92rem;font-weight:700;margin-bottom:12px;line-height:1.4;color:var(--schwarz)}
+.prop-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.prop-meta span{font-size:.78rem;color:var(--text-muted)}
+.prop-location{font-size:.78rem;color:var(--text-muted);margin-bottom:14px}
+.prop-card__divider{height:1px;background:var(--grau2);margin-bottom:14px}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:2000;overflow-y:auto;padding:24px}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:#fff;border-radius:var(--radius-lg);width:100%;max-width:900px;overflow:hidden;margin:auto;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.modal__header{padding:24px 28px;border-bottom:1px solid var(--grau2);display:flex;justify-content:space-between;align-items:center}
+.modal__header h2{font-size:1.2rem;font-weight:800}
+.modal__close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted);line-height:1;padding:4px 8px;border-radius:6px;transition:background var(--trans)}
+.modal__close:hover{background:var(--grau);color:var(--schwarz)}
+
+/* Modal gallery — real image */
+.modal__gallery{position:relative;height:360px;overflow:hidden;background:#c8d8e8}
+.modal__gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.modal__gallery .gallery-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;color:#8aaccc}
+
+.modal__body{padding:28px}
+.modal__tabs{display:flex;gap:0;border-bottom:2px solid var(--grau2);margin-bottom:24px;overflow-x:auto}
+.modal__tab{padding:10px 18px;font-size:.8rem;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color var(--trans),border-color var(--trans);color:var(--text-muted);white-space:nowrap;letter-spacing:.3px}
+.modal__tab.active{color:var(--blau);border-bottom-color:var(--blau)}
+.modal__tab-content{display:none}.modal__tab-content.active{display:block}
+.eckdaten-table{width:100%;border-collapse:collapse}
+.eckdaten-table tr:nth-child(even){background:var(--grau)}
+.eckdaten-table td{padding:9px 14px;font-size:.85rem;border:1px solid var(--grau2)}
+.eckdaten-table td:first-child{font-weight:600;width:40%;color:var(--text-muted)}
+.ph-box{background:var(--grau);border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.85rem;border:2px dashed var(--grau2);flex-direction:column;gap:8px}
+
+/* Projects */
+.projekt-block{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);margin-bottom:48px}
+.projekt-block--reverse .projekt-img{order:2}
+.projekt-block--reverse .projekt-info{order:1}
+.projekt-img{min-height:460px;background:linear-gradient(135deg,#c8d8e8,#a8bdd8);display:flex;align-items:center;justify-content:center;color:#8aaccc;font-size:3rem;position:relative;overflow:hidden}
+.projekt-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.projekt-img__badge{position:absolute;top:20px;left:20px;background:var(--blau);color:#fff;font-size:.72rem;font-weight:700;padding:6px 14px;border-radius:20px;letter-spacing:.5px;z-index:1}
+.projekt-info{background:var(--dunkel);color:#fff;padding:48px}
+.projekt-info .label{color:var(--gelb)}
+.projekt-info h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:16px}
+.projekt-info p{font-size:.9rem;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:24px;font-family:'Source Serif 4',serif;font-weight:300}
+.projekt-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+.projekt-fact{background:rgba(255,255,255,.07);border-radius:10px;padding:14px}
+.projekt-fact__num{font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gelb);display:block}
+.projekt-fact__label{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:2px}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:700px;margin-inline:auto}
+.team-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.team-card__img{width:100%;height:260px;background:linear-gradient(135deg,#c8d8e8,#b8cce0);display:flex;align-items:center;justify-content:center;color:#8aaccc;font-size:3rem}
+.team-card__body{padding:24px}
+.team-card h3{font-size:1.05rem;font-weight:800;margin-bottom:4px}
+.team-card .role{font-size:.78rem;color:var(--blau);font-weight:700;margin-bottom:12px;letter-spacing:.3px;text-transform:uppercase}
+.team-card p{font-size:.83rem;color:var(--text-muted);line-height:1.65}
+
+/* Contact */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.75rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group textarea,.form-group select{padding:12px 16px;border:1.5px solid var(--grau2);border-radius:10px;font-family:'Montserrat',sans-serif;font-size:.88rem;color:var(--text);background:#fff;outline:none;transition:border-color var(--trans)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blau)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-group--full{grid-column:1/-1}
+.form-submit{width:100%;padding:15px;background:var(--blau);color:#fff;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background var(--trans);letter-spacing:.5px}
+.form-submit:hover{background:var(--blau-dark)}
+.gdpr-check{display:flex;gap:10px;align-items:flex-start}
+.gdpr-check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--blau);margin-top:2px}
+.gdpr-check label{font-size:.78rem;color:var(--text-muted);line-height:1.5}
+.contact-details{display:flex;flex-direction:column;gap:22px}
+.contact-detail{display:flex;gap:14px;align-items:flex-start}
+.contact-detail__icon{width:42px;height:42px;background:#e8f0fb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-detail strong{display:block;font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:700}
+.contact-detail p{font-size:.88rem;color:var(--text)}
+.contact-detail a{color:var(--blau)}.contact-detail a:hover{text-decoration:underline}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table td{padding:4px 0;font-size:.83rem}
+.hours-table td:first-child{font-weight:600;color:var(--text-muted);width:110px}
+.map-wrap{border-radius:var(--radius);overflow:hidden;margin-top:8px;height:220px}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+
+/* Quote */
+.quote-section{background:var(--dunkel);padding:80px 24px;text-align:center}
+.quote-section blockquote{font-family:'Source Serif 4',serif;font-size:clamp(1.3rem,3vw,2rem);font-weight:300;font-style:italic;color:#fff;max-width:800px;margin-inline:auto;line-height:1.5;position:relative;padding:0 40px}
+.quote-section blockquote::before{content:'"';font-size:7rem;line-height:.4;color:var(--blau);opacity:.35;position:absolute;top:0;left:0;font-family:Georgia,serif}
+
+/* Highlight */
+.highlight{background:var(--grau);border-left:4px solid var(--blau);border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin:20px 0}
+.highlight p{font-size:.88rem;line-height:1.75;color:var(--text)}
+
+/* Footer */
+footer{background:var(--dunkel);color:rgba(255,255,255,.55)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding:56px 24px 40px;max-width:1200px;margin-inline:auto}
+.footer-brand{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:800;color:#fff;margin-bottom:16px}
+.footer-brand span{color:var(--gelb)}
+.footer-col h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#fff;margin-bottom:16px}
+.footer-col p,.footer-col a{font-size:.82rem;line-height:2.1;display:block;color:rgba(255,255,255,.5);transition:color var(--trans)}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 24px;max-width:1200px;margin-inline:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.28)}
+.footer-bottom a{color:rgba(255,255,255,.4)}.footer-bottom a:hover{color:#fff}
+.footer-ai-note{font-size:.72rem;color:rgba(255,255,255,.22);text-align:center;padding:0 24px 14px;max-width:1200px;margin-inline:auto}
+
+/* Back to top */
+#back-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--blau);color:#fff;border:none;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1rem;box-shadow:var(--shadow);z-index:500;transition:background var(--trans)}
+#back-top.show{display:flex}
+#back-top:hover{background:var(--blau-dark)}
+
+/* Responsive */
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-h{grid-template-columns:repeat(2,1fr)}.steps-h::before{display:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .projekt-block{grid-template-columns:1fr}
+  .projekt-block--reverse .projekt-img,.projekt-block--reverse .projekt-info{order:unset}
+  .projekt-img{min-height:280px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}.nav-toggle{display:block}
+  .cards-3,.cards-2{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .two-col--reverse{direction:ltr}
+  .icon-cards{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .filter-bar{flex-direction:column}
+  .hero-btns{flex-direction:column}
+  .btn{justify-content:center}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" onclick="showPage('start',this)" class="nav-logo-text">Gernert <span>Immobilien</span></a>
+    <nav class="nav-links" id="nav-desktop">
+      <a href="#" onclick="showPage('start',this)" data-page="start">Startseite</a>
+      <a href="#" onclick="showPage('verwaltung',this)" data-page="verwaltung">Immobilienverwaltung</a>
+      <a href="#" onclick="showPage('verkauf',this)" data-page="verkauf">Immobilienverkauf</a>
+      <a href="#" onclick="showPage('angebote',this)" data-page="angebote">Immobilienangebote</a>
+      <a href="#" onclick="showPage('projekte',this)" data-page="projekte">Aktuelle Projekte</a>
+      <a href="#" onclick="showPage('ueber',this)" data-page="ueber">Über uns</a>
+      <a href="#" onclick="showPage('kontakt',this)" class="nav-cta" data-page="kontakt">Kontakt</a>
+    </nav>
+    <button class="nav-toggle" onclick="toggleMobileNav()">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="nav-mobile">
+    <a href="#" onclick="showPage('start',null);toggleMobileNav()">Startseite</a>
+    <a href="#" onclick="showPage('verwaltung',null);toggleMobileNav()">Immobilienverwaltung</a>
+    <a href="#" onclick="showPage('verkauf',null);toggleMobileNav()">Immobilienverkauf</a>
+    <a href="#" onclick="showPage('angebote',null);toggleMobileNav()">Immobilienangebote</a>
+    <a href="#" onclick="showPage('projekte',null);toggleMobileNav()">Aktuelle Projekte</a>
+    <a href="#" onclick="showPage('ueber',null);toggleMobileNav()">Über uns</a>
+    <a href="#" onclick="showPage('kontakt',null);toggleMobileNav()">Kontakt</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     PAGE: STARTSEITE
+═══════════════════════════════════ -->
+<div id="page-start" class="page active">
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="" class="page-hero__img">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="ci-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="page-hero__eyebrow">Ihr Immobilienpartner in Unterfranken</div>
+      <h1>Verwaltung. Verkauf.<br>Vermietung.</h1>
+      <p>Persönlich geführt, regional verwurzelt – alles aus einer Hand. Mit über 500 betreuten Einheiten in Unterfranken.</p>
+      <div class="hero-btns">
+        <button class="btn btn--blue" onclick="showPage('verwaltung',null)">Immobilienverwaltung</button>
+        <button class="btn btn--white" onclick="showPage('verkauf',null)">Immobilienverkauf</button>
+        <button class="btn btn--outline" onclick="showPage('angebote',null)">Aktuelle Angebote</button>
+      </div>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <!-- Leistungen -->
+  <section class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom:48px">
+        <div class="label">Unsere Leistungen</div>
+        <h2 class="section-title">Alles aus einer Hand</h2>
+        <p class="section-sub">Von der professionellen WEG-Verwaltung bis zum erfolgreichen Immobilienverkauf – Gernert Immobilien ist Ihr verlässlicher Partner.</p>
+      </div>
+      <div class="cards-grid cards-3">
+        <div class="card card__top-border">
+          <div class="card__img-ph">🏢</div>
+          <div class="card__body">
+            <span class="card__tag">Verwaltung</span>
+            <h3>Immobilienverwaltung</h3>
+            <p>WEG- und Sondereigentumsverwaltung mit klaren Prozessen, transparenter Kommunikation und rechtssicherer Abwicklung.</p>
+            <br><button class="btn btn--outline-blue btn--sm" onclick="showPage('verwaltung',null)">Mehr erfahren →</button>
+          </div>
+        </div>
+        <div class="card card__top-border">
+          <div class="card__img-ph">🔑</div>
+          <div class="card__body">
+            <span class="card__tag">Verkauf &amp; Vermietung</span>
+            <h3>Immobilienverkauf</h3>
+            <p>Von der Wertermittlung bis zum Notartermin – vollumfängliche Betreuung durch einen festen Ansprechpartner.</p>
+            <br><button class="btn btn--outline-blue btn--sm" onclick="showPage('verkauf',null)">Mehr erfahren →</button>
+          </div>
+        </div>
+        <div class="card card__top-border">
+          <div class="card__img-ph">🏗️</div>
+          <div class="card__body">
+            <span class="card__tag card__tag--gelb">Neubau</span>
+            <h3>Aktuelle Projekte</h3>
+            <p>Neubauprojekte in Unterfranken – moderne Eigentumswohnungen und Häuser in attraktiven Lagen.</p>
+            <br><button class="btn btn--outline-blue btn--sm" onclick="showPage('projekte',null)">Projekte ansehen →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="background:var(--dunkel);padding:0">
+    <div class="container" style="padding:48px 24px 16px;text-align:center">
+      <div class="label label--white">Zahlen, die für sich sprechen</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-num" data-target="80">0</span><span class="stat-label">Objekte in der Verwaltung</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="500">0</span><span class="stat-label">Betreute Einheiten</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="5" data-prefix="+">0</span><span class="stat-label">Jahre Erfahrung</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="2">0</span><span class="stat-label">Persönliche Ansprechpartner</span></div>
+    </div>
+  </section>
+
+  <!-- Warum Gernert -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="label">Warum Gernert Immobilien</div>
+          <h2 class="section-title">Persönlich. Verlässlich. Regional.</h2>
+          <p style="color:var(--text-muted);line-height:1.75;margin-bottom:24px;font-family:'Source Serif 4',serif;font-size:1rem;font-weight:300">Wir führen das Unternehmen zu zweit – ohne Callcenter, ohne wechselnde Ansprechpartner. Sie erreichen uns direkt und persönlich.</p>
+          <ul class="check-list" style="margin-bottom:28px">
+            <li>Fester Ansprechpartner – immer persönlich erreichbar</li>
+            <li>Transparent in Kommunikation und Abrechnung</li>
+            <li>Regional verwurzelt – Unterfranken ist unser Heimmarkt</li>
+            <li>Strukturierte Prozesse mit klarer Dokumentation</li>
+            <li>Moderne Tools &amp; zeitgemäße Verwaltungsplattform</li>
+          </ul>
+          <button class="btn btn--blue" onclick="showPage('ueber',null)">Über uns →</button>
+        </div>
+        <div class="col-img-ph">👥</div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-start -->
+
+
+<!-- ═══════════════════════════════════
+     PAGE: IMMOBILIENVERWALTUNG
+═══════════════════════════════════ -->
+<div id="page-verwaltung" class="page">
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="" class="page-hero__img">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="page-hero__eyebrow">Immobilienverwaltung</div>
+      <h1>Professionelle<br>Hausverwaltung</h1>
+      <p>WEG-Verwaltung, Sondereigentumsverwaltung und alles dazwischen – rechtssicher, transparent und persönlich.</p>
+      <div class="hero-btns">
+        <button class="btn btn--blue" onclick="showPage('kontakt',null)">Verwaltung anfragen</button>
+        <button class="btn btn--outline" onclick="document.getElementById('ablauf-vw').scrollIntoView({behavior:'smooth'})">Ablauf ansehen</button>
+      </div>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom:48px">
+        <div class="label">Leistungsumfang</div>
+        <h2 class="section-title">Was wir für Sie übernehmen</h2>
+        <p class="section-sub">Vollständige Verwaltung aus einer Hand – von der kaufmännischen Betreuung bis zur technischen Instandhaltung.</p>
+      </div>
+      <div class="icon-cards">
+        <div class="icon-card"><div class="icon-card__icon">🏠</div><h3>WEG-Verwaltung</h3><p>Vollständige Verwaltung von Wohnungseigentümergemeinschaften inkl. Eigentümerversammlung, Protokollführung und Beschlusssammlung.</p></div>
+        <div class="icon-card"><div class="icon-card__icon">📋</div><h3>Sondereigentumsverwaltung</h3><p>Verwaltung einzelner Mietwohnungen inkl. Mieterkommunikation, Nebenkostenabrechnung und Koordination von Maßnahmen.</p></div>
+        <div class="icon-card"><div class="icon-card__icon">📊</div><h3>Buchhaltung &amp; Abrechnung</h3><p>Transparente Buchführung, Jahresabrechnung, Wirtschaftsplan und Hausgeldabrechnung – jederzeit nachvollziehbar.</p></div>
+        <div class="icon-card"><div class="icon-card__icon">🔧</div><h3>Instandhaltungsmanagement</h3><p>Organisation und Überwachung von Handwerkerleistungen, Angebotseinholung und Qualitätskontrolle.</p></div>
+        <div class="icon-card"><div class="icon-card__icon">👥</div><h3>Eigentümerversammlung</h3><p>Vorbereitung, Durchführung und Nachbereitung der jährlichen Eigentümerversammlung inkl. Einladung und Protokoll.</p></div>
+        <div class="icon-card"><div class="icon-card__icon">⚖️</div><h3>Rechtssichere Verwaltung</h3><p>Aktuelle Kenntnisse im WEG-Recht, Mietrecht und Baurecht – Ihre Interessen werden rechtssicher vertreten.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--gray" id="ablauf-vw">
+    <div class="container">
+      <div class="center" style="margin-bottom:56px">
+        <div class="label">Ablauf</div>
+        <h2 class="section-title">Übernahme Ihrer Hausverwaltung</h2>
+        <p class="section-sub">Der Wechsel zu uns ist einfacher als Sie denken – wir kümmern uns um alles.</p>
+      </div>
+      <div class="steps steps-h">
+        <div class="step"><div class="step__num">1</div><h3>Erstgespräch &amp; Analyse</h3><p>Wir klären Ihre Situation, Wünsche und den aktuellen Stand – transparent, kostenlos und unverbindlich.</p></div>
+        <div class="step"><div class="step__num">2</div><h3>Angebot &amp; Vertragsabschluss</h3><p>Sie erhalten ein maßgeschneidertes, transparentes Angebot. Bei Zustimmung schließen wir den Verwaltervertrag ab.</p></div>
+        <div class="step"><div class="step__num">3</div><h3>Unterlagenübergabe &amp; Übernahme</h3><p>Wir koordinieren die vollständige Übernahme aller Unterlagen vom Vorverwalter – strukturiert und lückenlos.</p></div>
+        <div class="step"><div class="step__num">4</div><h3>Laufende Betreuung</h3><p>Ab sofort sind wir Ihr fester Ansprechpartner – zuverlässig, erreichbar und immer informiert.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:48px">
+        <button class="btn btn--blue" onclick="showPage('kontakt',null)">Verwaltung anfragen →</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-verwaltung -->
+
+
+<!-- ═══════════════════════════════════
+     PAGE: IMMOBILIENVERKAUF
+═══════════════════════════════════ -->
+<div id="page-verkauf" class="page">
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="" class="page-hero__img">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="page-hero__eyebrow">Immobilienverkauf &amp; Vermietung</div>
+      <h1>Ihre Immobilie.<br>Optimal vermarktet.</h1>
+      <p>Vom ersten Gespräch bis zum Notartermin – vollumfängliche Betreuung durch einen persönlichen Ansprechpartner.</p>
+      <div class="hero-btns">
+        <button class="btn btn--blue" onclick="showPage('kontakt',null)">Erstgespräch vereinbaren</button>
+        <button class="btn btn--outline" onclick="document.getElementById('ablauf-vk').scrollIntoView({behavior:'smooth'})">Ablauf ansehen</button>
+      </div>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <section class="section" id="ablauf-vk">
+    <div class="container">
+      <div class="center" style="margin-bottom:56px">
+        <div class="label">So starten wir</div>
+        <h2 class="section-title">Ablauf des Erstgesprächs</h2>
+        <p class="section-sub">Kostenlos, unverbindlich und auf Augenhöhe. In 3 Schritten zur gemeinsamen Strategie.</p>
+      </div>
+      <div class="steps steps-h" style="grid-template-columns:repeat(3,1fr)">
+        <div class="step"><div class="step__num">1</div><h3>Kostenlose Erstberatung</h3><p>Wir besichtigen Ihre Immobilie und hören zu. Keine versteckten Kosten, keine Verpflichtungen.</p></div>
+        <div class="step"><div class="step__num">2</div><h3>Marktpreisermittlung</h3><p>Auf Basis aktueller Marktdaten, Lage und Objektzustand ermitteln wir einen realistischen Verkaufspreis.</p></div>
+        <div class="step"><div class="step__num">3</div><h3>Gemeinsame Strategie</h3><p>Wir entwickeln gemeinsam den Vermarktungsplan – Kanäle, Zeitrahmen und Zielgruppe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--gray">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="label">Vollumfängliche Betreuung</div>
+          <h2 class="section-title">Von A bis Z – wir übernehmen alles</h2>
+          <ul class="check-list" style="margin-bottom:28px">
+            <li>Professionelle Wertermittlung &amp; Marktanalyse</li>
+            <li>Erstellung eines hochwertigen Exposés</li>
+            <li>Vermarktung auf allen relevanten Portalen</li>
+            <li>Koordination und Durchführung aller Besichtigungen</li>
+            <li>Bonitätsprüfung und Interessentenauswahl</li>
+            <li>Kaufpreisverhandlung in Ihrem Interesse</li>
+            <li>Vorbereitung und Begleitung des Notartermins</li>
+            <li>Übergabe mit Protokoll</li>
+          </ul>
+          <button class="btn btn--blue" onclick="showPage('kontakt',null)">Jetzt Erstgespräch vereinbaren</button>
+        </div>
+        <div class="col-img-ph">🔑</div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-verkauf -->
+
+
+<!-- ═══════════════════════════════════
+     PAGE: IMMOBILIENANGEBOTE
+═══════════════════════════════════ -->
+<div id="page-angebote" class="page">
+  <section style="background:var(--dunkel);padding:120px 24px 64px">
+    <div class="container">
+      <div class="label label--white">Immobilienangebote</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:12px">Aktuelle Angebote</h1>
+      <p style="color:rgba(255,255,255,.65);font-size:.95rem;font-family:'Source Serif 4',serif;font-weight:300;font-style:italic">Kaufobjekte und Mietobjekte in Unterfranken – aktuell, vollständig und direkt anfragbar.</p>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <section class="section section--gray">
+    <div class="container">
+      <!-- Filter -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Art</label>
+          <select id="f-art">
+            <option value="">Alle</option>
+            <option value="kaufen">Kaufen</option>
+            <option value="mieten">Mieten</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Objekttyp</label>
+          <select id="f-typ">
+            <option value="">Alle</option>
+            <option value="wohnung">Wohnung</option>
+            <option value="haus">Haus</option>
+            <option value="gewerbe">Gewerbe</option>
+            <option value="grundstueck">Grundstück</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Zimmer</label>
+          <select id="f-zimmer">
+            <option value="">Alle</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Ort / Stichwort</label>
+          <input type="text" id="f-ort" placeholder="z.B. Ochsenfurt">
+        </div>
+        <button class="filter-btn" onclick="filterProps()">Filtern</button>
+        <button class="filter-btn" style="background:var(--grau2);color:var(--text)" onclick="resetFilter()">Zurücksetzen</button>
+      </div>
+
+      <!-- Property Grid -->
+      <div class="cards-grid cards-3" id="props-grid">
+
+        <!-- Card 1: Haus-Bild -->
+        <div class="prop-card" data-art="kaufen" data-typ="haus" data-zimmer="5" data-ort="ochsenfurt">
+          <div class="prop-card__img-wrap">
+            <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="Einfamilienhaus Ochsenfurt" loading="lazy">
+            <div class="prop-card__badge">
+              <span class="badge badge--kaufen">Kaufen</span>
+              <span class="badge badge--typ">Haus</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">485.000 €</div>
+            <h3>Modernes Einfamilienhaus mit Garten</h3>
+            <div class="prop-meta">
+              <span>🛏 5 Zimmer</span><span>📐 142 m²</span><span>🌳 420 m² Grund</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97199 Ochsenfurt</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(0)">Details ansehen →</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Haus-Bild -->
+        <div class="prop-card" data-art="kaufen" data-typ="haus" data-zimmer="4" data-ort="rimpar">
+          <div class="prop-card__img-wrap">
+            <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="Reihenmittelhaus Rimpar" loading="lazy">
+            <div class="prop-card__badge">
+              <span class="badge badge--kaufen">Kaufen</span>
+              <span class="badge badge--typ">Haus</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">369.000 €</div>
+            <h3>Charmantes Reihenmittelhaus</h3>
+            <div class="prop-meta">
+              <span>🛏 4 Zimmer</span><span>📐 115 m²</span><span>🌳 80 m² Garten</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97222 Rimpar</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(1)">Details ansehen →</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Wohnung (Emoji-Placeholder) -->
+        <div class="prop-card" data-art="kaufen" data-typ="wohnung" data-zimmer="3" data-ort="ochsenfurt">
+          <div class="prop-card__img-wrap">
+            <div class="img-placeholder">🏠</div>
+            <div class="prop-card__badge">
+              <span class="badge badge--kaufen">Kaufen</span>
+              <span class="badge badge--typ">Wohnung</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">289.000 €</div>
+            <h3>Gepflegte 3-Zimmer-Wohnung</h3>
+            <div class="prop-meta">
+              <span>🛏 3 Zimmer</span><span>📐 78 m²</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97199 Ochsenfurt</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(2)">Details ansehen →</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Miete Wohnung -->
+        <div class="prop-card" data-art="mieten" data-typ="wohnung" data-zimmer="2" data-ort="ochsenfurt">
+          <div class="prop-card__img-wrap">
+            <div class="img-placeholder">🏢</div>
+            <div class="prop-card__badge">
+              <span class="badge badge--mieten">Mieten</span>
+              <span class="badge badge--typ">Wohnung</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">750 €/Monat</div>
+            <h3>Moderne 2-Zimmer-Wohnung zur Miete</h3>
+            <div class="prop-meta">
+              <span>🛏 2 Zimmer</span><span>📐 54 m²</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97199 Ochsenfurt</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(3)">Details ansehen →</button>
+          </div>
+        </div>
+
+        <!-- Card 5: Gewerbe -->
+        <div class="prop-card" data-art="mieten" data-typ="gewerbe" data-zimmer="0" data-ort="veitshöchheim">
+          <div class="prop-card__img-wrap">
+            <div class="img-placeholder">🏪</div>
+            <div class="prop-card__badge">
+              <span class="badge badge--mieten">Mieten</span>
+              <span class="badge badge--typ">Gewerbe</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">1.100 €/Monat</div>
+            <h3>Gewerbeeinheit im Erdgeschoss</h3>
+            <div class="prop-meta">
+              <span>📐 85 m²</span><span>🏢 EG</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97209 Veitshöchheim</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(4)">Details ansehen →</button>
+          </div>
+        </div>
+
+        <!-- Card 6: Grundstück -->
+        <div class="prop-card" data-art="kaufen" data-typ="grundstueck" data-zimmer="0" data-ort="würzburg">
+          <div class="prop-card__img-wrap">
+            <div class="img-placeholder">🌳</div>
+            <div class="prop-card__badge">
+              <span class="badge badge--kaufen">Kaufen</span>
+              <span class="badge badge--typ">Grundstück</span>
+            </div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price">195.000 €</div>
+            <h3>Baugrundstück in Bestlage</h3>
+            <div class="prop-meta">
+              <span>📐 620 m² Grundstück</span>
+            </div>
+            <div class="prop-card__divider"></div>
+            <div class="prop-location">📍 97074 Würzburg</div>
+            <button class="btn btn--blue btn--sm" onclick="openModal(5)">Details ansehen →</button>
+          </div>
+        </div>
+
+      </div><!-- /props-grid -->
+      <p id="no-results" style="display:none;text-align:center;color:var(--text-muted);padding:40px 0">Keine Objekte gefunden. Bitte Filter anpassen.</p>
+    </div>
+  </section>
+</div><!-- /page-angebote -->
+
+<!-- Property Modal -->
+<div class="modal-overlay" id="prop-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 id="modal-title">Objektdetails</h2>
+      <button class="modal__close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal__gallery" id="modal-gallery">
+      <div class="gallery-ph">📷</div>
+    </div>
+    <div class="modal__body">
+      <div class="modal__tabs">
+        <span class="modal__tab active" onclick="switchTab(this,'tab-beschreibung')">Beschreibung</span>
+        <span class="modal__tab" onclick="switchTab(this,'tab-eckdaten')">Eckdaten</span>
+        <span class="modal__tab" onclick="switchTab(this,'tab-grundriss')">Grundriss</span>
+        <span class="modal__tab" onclick="switchTab(this,'tab-energie')">Energieausweis</span>
+        <span class="modal__tab" onclick="switchTab(this,'tab-lage')">Lage</span>
+      </div>
+      <div id="tab-beschreibung" class="modal__tab-content active"><p id="modal-beschreibung" style="line-height:1.8;color:var(--text-muted);font-family:'Source Serif 4',serif;font-size:.95rem;font-weight:300"></p></div>
+      <div id="tab-eckdaten" class="modal__tab-content"><table class="eckdaten-table" id="modal-eckdaten"></table></div>
+      <div id="tab-grundriss" class="modal__tab-content"><div class="ph-box"><span style="font-size:2rem">📐</span><span>Grundriss – Bild hier einfügen</span></div></div>
+      <div id="tab-energie" class="modal__tab-content"><div class="ph-box"><span style="font-size:2rem">⚡</span><span>Energieausweis – Dokument hier einbinden</span></div></div>
+      <div id="tab-lage" class="modal__tab-content">
+        <div class="map-wrap" style="height:260px"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10000!2d10.07!3d49.66!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sde!2sde!4v1" loading="lazy"></iframe></div>
+      </div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--grau2)">
+        <button class="btn btn--blue" onclick="showPage('kontakt',null);closeModal()">Objekt anfragen →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PAGE: AKTUELLE PROJEKTE
+═══════════════════════════════════ -->
+<div id="page-projekte" class="page">
+  <section class="page-hero page-hero--sm">
+    <div class="page-hero__bg">
+      <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="" class="page-hero__img">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="page-hero__eyebrow">Neubau &amp; Projekte</div>
+      <h1>Aktuelle<br>Neubauprojekte</h1>
+      <p>Exklusive Wohnprojekte in Unterfranken – jetzt frühzeitig informieren und beste Einheiten sichern.</p>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <div style="padding:80px 24px">
+    <div class="container">
+      <div class="projekt-block">
+        <div class="projekt-img">
+          <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="Wohnpark Ochsenfurt">
+          <div class="projekt-img__badge">NEU</div>
+        </div>
+        <div class="projekt-info">
+          <div class="label">Eigentumswohnungen</div>
+          <h2>Wohnpark Ochsenfurt</h2>
+          <p>Moderne Eigentumswohnungen in zentraler Lage – hochwertige Ausstattung, zeitloses Design und optimale Anbindung.</p>
+          <div class="projekt-facts">
+            <div class="projekt-fact"><span class="projekt-fact__num">12</span><div class="projekt-fact__label">Wohneinheiten</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">58–112</span><div class="projekt-fact__label">m² Wohnfläche</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">Q4 2026</span><div class="projekt-fact__label">Fertigstellung</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">Ochsenfurt</span><div class="projekt-fact__label">Lage</div></div>
+          </div>
+          <ul class="check-list check-list--white" style="margin-bottom:28px">
+            <li>Fußbodenheizung &amp; Photovoltaik</li>
+            <li>Tiefgaragenstellplätze &amp; Aufzug</li>
+            <li>Terrasse oder Balkon je Einheit</li>
+            <li>KfW-55-Standard</li>
+          </ul>
+          <button class="btn btn--white" onclick="showPage('kontakt',null)">Jetzt informieren →</button>
+        </div>
+      </div>
+
+      <div class="projekt-block projekt-block--reverse">
+        <div class="projekt-img">
+          <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="Residenz am Mainufer">
+          <div class="projekt-img__badge">PLANUNG</div>
+        </div>
+        <div class="projekt-info">
+          <div class="label">Exklusives Wohnen</div>
+          <h2>Residenz am Mainufer</h2>
+          <p>Exklusives Wohnprojekt in Mainlage – großzügige Grundrisse mit Panoramablick auf den Main. Wenige Einheiten, höchste Qualität.</p>
+          <div class="projekt-facts">
+            <div class="projekt-fact"><span class="projekt-fact__num">6</span><div class="projekt-fact__label">Penthouse-Einheiten</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">98–180</span><div class="projekt-fact__label">m² Wohnfläche</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">2027</span><div class="projekt-fact__label">Fertigstellung</div></div>
+            <div class="projekt-fact"><span class="projekt-fact__num">Würzburg</span><div class="projekt-fact__label">Lage</div></div>
+          </div>
+          <ul class="check-list check-list--white" style="margin-bottom:28px">
+            <li>Große Dachterrassen mit Mainblick</li>
+            <li>Designerküchen inklusive</li>
+            <li>Smart-Home-System</li>
+            <li>2 Tiefgaragenplätze pro Einheit</li>
+          </ul>
+          <button class="btn btn--white" onclick="showPage('kontakt',null)">Interesse bekunden →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-projekte -->
+
+
+<!-- ═══════════════════════════════════
+     PAGE: ÜBER UNS
+═══════════════════════════════════ -->
+<div id="page-ueber" class="page">
+  <section class="page-hero page-hero--sm">
+    <div class="page-hero__bg">
+      <img src="https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80" alt="" class="page-hero__img">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="page-hero__eyebrow">Über uns</div>
+      <h1>Das sind<br>Gernert Immobilien</h1>
+      <p>Persönlich. Regional. Verlässlich. Wir sind ein Familienunternehmen mit klaren Zielen.</p>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="label">Unser Unternehmen</div>
+          <h2 class="section-title">Ein Familienunternehmen aus Unterfranken</h2>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:16px;font-family:'Source Serif 4',serif;font-size:1rem;font-weight:300">Gernert Immobilien ist ein persönlich geführtes Familienbüro – wir sind zwei Personen, die das Unternehmen gemeinsam führen und jeden unserer Kunden persönlich betreuen.</p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:24px;font-family:'Source Serif 4',serif;font-size:1rem;font-weight:300">Momentan verwalten wir rund 80 Objekte mit knapp 500 Einheiten in der Region Unterfranken. Unser Ziel: <strong style="color:var(--text)">marktführender Immobilienverwalter und Makler in Unterfranken</strong>.</p>
+          <ul class="check-list" style="margin-bottom:28px">
+            <li>Persönlich geführt – kein Callcenter</li>
+            <li>Vollständige Transparenz gegenüber Eigentümern</li>
+            <li>Regionales Netzwerk in Unterfranken</li>
+            <li>Modernes Verwaltungs-Know-how</li>
+          </ul>
+        </div>
+        <div class="col-img-ph">🏢</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-section">
+    <blockquote>„Wir wollen nicht der größte Verwalter sein – sondern der verlässlichste. Für jeden Eigentümer, der uns sein Vertrauen schenkt."</blockquote>
+  </div>
+
+  <section class="section section--gray">
+    <div class="container">
+      <div class="center" style="margin-bottom:48px">
+        <div class="label">Unser Team</div>
+        <h2 class="section-title">Ihre Ansprechpartner</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-card__img">👤</div>
+          <div class="team-card__body">
+            <h3>Vorname Gernert</h3>
+            <div class="role">Geschäftsführer &amp; Immobilienmakler</div>
+            <p>Verantwortlich für Immobilienverkauf, Vermietung und Neukundenkontakt. Immer erreichbar, immer transparent.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__img">👤</div>
+          <div class="team-card__body">
+            <h3>Vorname Gernert</h3>
+            <div class="role">Geschäftsführer &amp; Hausverwaltung</div>
+            <p>Verantwortlich für WEG-Verwaltung, Buchhaltung und technisches Instandhaltungsmanagement aller Objekte.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-ueber -->
+
+
+<!-- ═══════════════════════════════════
+     PAGE: KONTAKT
+═══════════════════════════════════ -->
+<div id="page-kontakt" class="page">
+  <section class="page-hero page-hero--sm">
+    <div class="page-hero__bg" style="background:var(--dunkel2)">
+      <div class="page-hero__overlay" style="background:linear-gradient(120deg,rgba(0,0,0,.85) 0%,rgba(0,74,147,.3) 100%)"></div>
+    </div>
+    <div class="page-hero__content container">
+      <div class="page-hero__eyebrow">Kontakt</div>
+      <h1>Sprechen Sie<br>uns an.</h1>
+      <p>Wir antworten persönlich – schnell, direkt und ohne Umwege.</p>
+    </div>
+  </section>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="label">Kontaktformular</div>
+          <h2 class="section-title" style="margin-bottom:28px">Ihre Nachricht an uns</h2>
+          <form onsubmit="return false;">
+            <div class="form-grid">
+              <div class="form-group"><label>Vorname *</label><input type="text" placeholder="Max" required></div>
+              <div class="form-group"><label>Nachname *</label><input type="text" placeholder="Mustermann" required></div>
+              <div class="form-group"><label>E-Mail-Adresse *</label><input type="email" placeholder="max@muster.de" required></div>
+              <div class="form-group"><label>Telefonnummer</label><input type="tel" placeholder="+49 123 456789"></div>
+              <div class="form-group form-group--full">
+                <label>Betreff</label>
+                <select>
+                  <option>Immobilienverwaltung anfragen</option>
+                  <option>Verwalterwechsel</option>
+                  <option>Immobilienverkauf</option>
+                  <option>Vermietung</option>
+                  <option>Neubauprojekt – Interesse</option>
+                  <option>Immobilienangebot anfragen</option>
+                  <option>Sonstiges</option>
+                </select>
+              </div>
+              <div class="form-group form-group--full"><label>Nachricht</label><textarea placeholder="Wie können wir Ihnen helfen?"></textarea></div>
+              <div class="form-group form-group--full">
+                <div class="gdpr-check">
+                  <input type="checkbox" id="gdpr" required>
+                  <label for="gdpr">Ich bin damit einverstanden, dass meine Daten zur Bearbeitung meiner Anfrage gespeichert und verwendet werden. Die Datenschutzerklärung habe ich zur Kenntnis genommen. *</label>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:20px"><button type="submit" class="form-submit">Nachricht senden →</button></div>
+          </form>
+        </div>
+        <div>
+          <div class="label">Kontaktdaten</div>
+          <h2 class="section-title" style="margin-bottom:28px">Direkt erreichbar</h2>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail__icon">📍</div>
+              <div><strong>Adresse</strong><p>Gernert Immobilien<br>Marktbreiter Str. 40<br>97199 Ochsenfurt</p></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail__icon">📞</div>
+              <div><strong>Telefon</strong><p><a href="tel:+4993318021900">09331 / 8021900</a></p></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail__icon">✉️</div>
+              <div><strong>E-Mail</strong><p><a href="mailto:info@gernert-immobilien.de">info@gernert-immobilien.de</a></p></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail__icon">🕐</div>
+              <div>
+                <strong>Öffnungszeiten</strong>
+                <table class="hours-table">
+                  <tr><td>Mo – Fr</td><td>09:00 – 12:00 Uhr</td></tr>
+                  <tr><td></td><td>14:00 – 16:00 Uhr</td></tr>
+                  <tr><td>Sa – So</td><td style="color:var(--text-muted);font-style:italic">geschlossen</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="map-wrap" style="margin-top:28px;height:260px">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2591.8!2d10.0665!3d49.6636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a2959b3f8a4ee3%3A0x0!2sMarktbreiter+Str.+40%2C+97199+Ochsenfurt!5e0!3m2!1sde!2sde!4v1" loading="lazy" title="Karte Gernert Immobilien"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-kontakt -->
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="ci-bar"><span></span><span></span><span></span><span></span></div>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-brand">Gernert <span>Immobilien</span></div>
+      <p>Immobilienmakler &amp; Hausverwaltung<br>in Unterfranken</p><br>
+      <p>Marktbreiter Str. 40<br>97199 Ochsenfurt</p><br>
+      <a href="tel:+4993318021900">09331 / 8021900</a>
+      <a href="mailto:info@gernert-immobilien.de">info@gernert-immobilien.de</a>
+    </div>
+    <div class="footer-col">
+      <h4>Seiten</h4>
+      <a href="#" onclick="showPage('start',null)">Startseite</a>
+      <a href="#" onclick="showPage('verwaltung',null)">Immobilienverwaltung</a>
+      <a href="#" onclick="showPage('verkauf',null)">Immobilienverkauf</a>
+      <a href="#" onclick="showPage('angebote',null)">Immobilienangebote</a>
+      <a href="#" onclick="showPage('projekte',null)">Aktuelle Projekte</a>
+      <a href="#" onclick="showPage('ueber',null)">Über uns</a>
+      <a href="#" onclick="showPage('kontakt',null)">Kontakt</a>
+    </div>
+    <div class="footer-col">
+      <h4>Öffnungszeiten</h4>
+      <p>Mo – Fr: 09:00 – 12:00 Uhr</p>
+      <p>Mo – Fr: 14:00 – 16:00 Uhr</p>
+      <p style="font-style:italic;margin-top:6px">Sa + So geschlossen</p><br>
+      <h4>Rechtliches</h4>
+      <a href="#" onclick="alert('Impressum folgt')">Impressum</a>
+      <a href="#" onclick="alert('Datenschutz folgt')">Datenschutzerklärung</a>
+    </div>
+  </div>
+  <div class="footer-ai-note">Bilder auf dieser Website wurden teilweise mit KI-Tools erstellt.</div>
+  <div class="footer-bottom">
+    <span>© 2026 Gernert Immobilien. Alle Rechte vorbehalten.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#" onclick="alert('Impressum')">Impressum</a>
+      <a href="#" onclick="alert('Datenschutz')">Datenschutzerklärung</a>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Nach oben">↑</button>
+
+
+<script>
+// ── Page navigation ──
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('[data-page="'+id+'"]').forEach(a => a.classList.add('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (el) el.blur();
+  return false;
+}
+
+// ── Mobile nav ──
+function toggleMobileNav() {
+  document.getElementById('nav-mobile').classList.toggle('open');
+}
+
+// ── Scroll effects ──
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('nav');
+  window.scrollY > 60 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+  var btn = document.getElementById('back-top');
+  window.scrollY > 400 ? btn.classList.add('show') : btn.classList.remove('show');
+  triggerCounters();
+});
+
+// ── Counter animation ──
+var countersTriggered = false;
+function triggerCounters() {
+  if (countersTriggered) return;
+  var el = document.querySelector('.stats-grid');
+  if (!el) return;
+  if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+    countersTriggered = true;
+    document.querySelectorAll('[data-target]').forEach(function(n) {
+      var target = parseInt(n.getAttribute('data-target'));
+      var prefix = n.getAttribute('data-prefix') || '';
+      var start = 0, step = target / (1800/16);
+      var t = setInterval(function() {
+        start += step;
+        if (start >= target) { start = target; clearInterval(t); }
+        n.textContent = prefix + Math.floor(start);
+      }, 16);
+    });
+  }
+}
+
+// ── Property data ──
+var propData = [
+  {title:'Modernes Einfamilienhaus mit Garten',preis:'485.000 €',
+   img:'https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80',
+   beschreibung:'Freistehendes Einfamilienhaus in ruhiger Wohnlage von Ochsenfurt. Renoviert 2022, großzügiger Garten, Terrasse und Garage. Familienfreundliche Umgebung mit sehr guter Infrastruktur.',
+   eckdaten:[['Kaufpreis','485.000 €'],['Wohnfläche','142 m²'],['Grundstück','420 m²'],['Zimmer','5'],['Baujahr','1985'],['Renovierung','2022'],['Heizung','Wärmepumpe'],['Energieklasse','B']]},
+  {title:'Charmantes Reihenmittelhaus',preis:'369.000 €',
+   img:'https://cdn.kern-haus.de/fileadmin/media/haeuser/esprit/kern-haus-familienhaus-esprit-gartenseite.jpg?width=1920&aspect_ratio=16:10&quality=80',
+   beschreibung:'Gepflegtes Reihenmittelhaus in familienfreundlicher Wohnlage in Rimpar. Kleiner Garten, Kellergeschoss, gute Anbindung an Würzburg. Ideal für Familien.',
+   eckdaten:[['Kaufpreis','369.000 €'],['Wohnfläche','115 m²'],['Zimmer','4'],['Garten','ca. 80 m²'],['Baujahr','2001'],['Heizung','Gas'],['Energieklasse','D']]},
+  {title:'Gepflegte 3-Zimmer-Wohnung',preis:'289.000 €',
+   img:null,
+   beschreibung:'Schöne Eigentumswohnung in zentraler Lage von Ochsenfurt. Gepflegter Zustand, helle Räume, gute Aufteilung. Ideal als Kapitalanlage oder zur Eigennutzung.',
+   eckdaten:[['Kaufpreis','289.000 €'],['Wohnfläche','78 m²'],['Zimmer','3'],['Etage','2. OG'],['Baujahr','1998'],['Heizung','Gas-Zentralheizung'],['Energieklasse','C']]},
+  {title:'Moderne 2-Zimmer-Wohnung zur Miete',preis:'750 €/Monat',
+   img:null,
+   beschreibung:'Neubau-Wohnung im 1. OG mit Balkon und Tiefgaragenstellplatz. Hochwertige Ausstattung, Aufzug im Haus, energieeffizient. Verfügbar ab sofort.',
+   eckdaten:[['Kaltmiete','750 €/Monat'],['Nebenkosten','ca. 150 €'],['Kaution','2.250 €'],['Wohnfläche','54 m²'],['Zimmer','2'],['Baujahr','2023'],['Stellplatz','Tiefgarage']]},
+  {title:'Gewerbeeinheit im Erdgeschoss',preis:'1.100 €/Monat',
+   img:null,
+   beschreibung:'Gut zugängliche Gewerbeeinheit im EG eines Mehrfamilienhauses. Geeignet für Büro, Praxis, Beratung o.ä. Große Schaufensterfront, 2 Stellplätze inklusive.',
+   eckdaten:[['Kaltmiete','1.100 €/Monat'],['Fläche','85 m²'],['Lage','Erdgeschoss'],['Stellplätze','2 vorhanden'],['Verfügbar','sofort']]},
+  {title:'Baugrundstück in Bestlage',preis:'195.000 €',
+   img:null,
+   beschreibung:'Erschlossenes Baugrundstück in begehrter Wohnlage von Würzburg. Bebauungsplan liegt vor, sofort bebaubar. GRZ 0,4 / GFZ 0,8.',
+   eckdaten:[['Kaufpreis','195.000 €'],['Grundstücksfläche','620 m²'],['GRZ','0,4'],['GFZ','0,8'],['Erschlossen','Ja'],['Bebauungsplan','vorhanden']]}
+];
+
+// ── Filter ──
+function filterProps() {
+  var art = document.getElementById('f-art').value.toLowerCase();
+  var typ = document.getElementById('f-typ').value.toLowerCase();
+  var zimmer = parseInt(document.getElementById('f-zimmer').value)||0;
+  var ort = document.getElementById('f-ort').value.toLowerCase();
+  var cards = document.querySelectorAll('#props-grid .prop-card');
+  var visible = 0;
+  cards.forEach(function(c) {
+    var m = true;
+    if (art && c.dataset.art !== art) m = false;
+    if (typ && c.dataset.typ !== typ) m = false;
+    if (zimmer && parseInt(c.dataset.zimmer) < zimmer) m = false;
+    if (ort && !c.dataset.ort.includes(ort)) m = false;
+    c.style.display = m ? '' : 'none';
+    if (m) visible++;
+  });
+  document.getElementById('no-results').style.display = visible===0 ? 'block' : 'none';
+}
+function resetFilter() {
+  ['f-art','f-typ','f-zimmer'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('f-ort').value='';
+  filterProps();
+}
+
+// ── Modal ──
+function openModal(idx) {
+  var d = propData[idx];
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-beschreibung').textContent = d.beschreibung;
+  var tbl = document.getElementById('modal-eckdaten');
+  tbl.innerHTML = d.eckdaten.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+  // Gallery
+  var gallery = document.getElementById('modal-gallery');
+  gallery.innerHTML = d.img
+    ? '<img src="'+d.img+'" alt="'+d.title+'" style="width:100%;height:100%;object-fit:cover">'
+    : '<div class="gallery-ph">📷</div>';
+  // Reset tabs
+  document.querySelectorAll('.modal__tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.modal__tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.modal__tab').classList.add('active');
+  document.getElementById('tab-beschreibung').classList.add('active');
+  document.getElementById('prop-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal() {
+  document.getElementById('prop-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchTab(el, id) {
+  document.querySelectorAll('.modal__tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.modal__tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+triggerCounters();
+</script>
+</body>
+</html>
